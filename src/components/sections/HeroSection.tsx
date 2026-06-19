@@ -61,6 +61,8 @@ export function HeroSection() {
           <div className="mt-8 flex flex-wrap gap-3">
             {heroActions.map((action) => (
               <Button
+                data-ga-event="cta_click"
+                data-ga-label={action.label}
                 href={action.href}
                 icon={
                   action.showIcon ? <ArrowRightIcon size={17} /> : undefined

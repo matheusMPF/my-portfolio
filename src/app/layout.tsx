@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -31,6 +32,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const googleAnalyticsId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
+const hasValidGoogleAnalyticsId =
+  googleAnalyticsId !== undefined && /^G-[A-Z0-9]+$/.test(googleAnalyticsId);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -68,6 +73,9 @@ export default function RootLayout({
         {children}
         <Footer />
       </body>
+      {hasValidGoogleAnalyticsId ? (
+        <GoogleAnalytics gaId={googleAnalyticsId} />
+      ) : null}
     </html>
   );
 }

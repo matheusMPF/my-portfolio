@@ -107,6 +107,8 @@ export function Header() {
           <ThemeToggle />
           <Link
             className="hidden min-h-10 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
+            data-ga-event="cta_click"
+            data-ga-label="Header: Vamos conversar"
             href="#contato"
           >
             Vamos conversar
@@ -152,6 +154,8 @@ export function Header() {
             </ul>
             <Link
               className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:hidden"
+              data-ga-event="cta_click"
+              data-ga-label="Menu mobile: Vamos conversar"
               href="#contato"
               onClick={() => setIsMenuOpen(false)}
               tabIndex={isMenuOpen ? 0 : -1}

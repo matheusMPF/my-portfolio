@@ -62,6 +62,8 @@ export function ContactSection() {
                 {link.url ? (
                   <Button
                     className={link.icon === "mail" ? "max-w-full text-xs sm:text-sm" : ""}
+                    data-ga-event="contact_click"
+                    data-ga-label={link.label}
                     href={link.url}
                     icon={<Icon size={18} />}
                     rel={link.external ? "noreferrer" : undefined}

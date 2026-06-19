@@ -35,6 +35,8 @@ export function ExperienceSection() {
               <a
                 aria-label={`Ver experiência na ${experience.company} no LinkedIn`}
                 className="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-4 px-3 py-8 transition-[background-color,padding] duration-300 ease-out hover:bg-card/70 focus-visible:bg-card/70 focus-visible:outline-2 focus-visible:outline-primary sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:px-5 sm:py-9 lg:hover:px-7"
+                data-ga-event="experience_click"
+                data-ga-label={experience.company}
                 href={linkedinUrl}
                 rel="noreferrer"
                 target="_blank"

@@ -31,6 +31,8 @@ export function ProjectsSection() {
 
           <a
             className="group flex w-fit items-center gap-2 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            data-ga-event="social_click"
+            data-ga-label="GitHub: Ver todos os projetos"
             href={githubUrl}
             rel="noreferrer"
             target="_blank"
@@ -49,6 +51,8 @@ export function ProjectsSection() {
               <a
                 aria-label={`Abrir projeto ${project.title}`}
                 className="group block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                data-ga-event="project_click"
+                data-ga-label={project.title}
                 href={project.liveUrl}
                 rel="noreferrer"
                 target="_blank"
