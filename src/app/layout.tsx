@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
+import { GoogleAnalyticsEvents } from "@/components/analytics/GoogleAnalyticsEvents";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteConfig } from "@/constants/site";
@@ -72,6 +73,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        {hasValidGoogleAnalyticsId ? <GoogleAnalyticsEvents /> : null}
       </body>
       {hasValidGoogleAnalyticsId ? (
         <GoogleAnalytics gaId={googleAnalyticsId} />
