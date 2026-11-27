@@ -1,11 +1,12 @@
 import type { StaticImageData } from "next/image";
 
 export interface Experience {
-  number: string;
   company: string;
   role: string;
-  period?: string;
+  period: string;
+  current?: boolean;
   description: string;
+  highlights?: string[];
   logo: StaticImageData;
   logoAlt: string;
 }

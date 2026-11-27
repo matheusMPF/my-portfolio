@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
+/* -------------------------------------------------------------------------- */
+/* Design tokens                                                              */
+/* -------------------------------------------------------------------------- */
+
 :root {
-  --background: #fcfbff;
-  --foreground: #130d21;
+  --background: #faf9f6;
+  --foreground: #15171c;
   --card: #ffffff;
-  --primary: #8625fe;
-  --primary-foreground: #fcfbff;
-  --secondary: #f4effe;
-  --secondary-foreground: #251743;
-  --muted: #f3f0fb;
-  --muted-foreground: #655f78;
-  --accent: #f1deff;
-  --accent-foreground: #290a53;
-  --border: #e0dbea;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --muted: #f0eee9;
+  --muted-foreground: #5a5f6b;
+  --border: #e3e0d9;
 }
 
 @theme inline {
@@ -21,30 +21,22 @@
   --color-card: var(--card);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-fraunces);
 }
 
 :root[data-theme="dark"] {
-  --background: #020104;
-  --foreground: #f6f4fb;
-  --card: #06040e;
-  --primary: #bd5fff;
-  --primary-foreground: #020104;
-  --secondary: #0f091c;
-  --secondary-foreground: #f6f4fb;
-  --muted: #0c0816;
-  --muted-foreground: #a19baf;
-  --accent: #230741;
-  --accent-foreground: #f6f4fb;
-  --border: #21182f;
+  --background: #0b1224;
+  --foreground: #e9edf5;
+  --card: #111b34;
+  --primary: #7fb0ff;
+  --primary-foreground: #0b1224;
+  --muted: #121b33;
+  --muted-foreground: #9aa5bd;
+  --border: #1f2a45;
   color-scheme: dark;
 }
 
@@ -54,21 +46,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --background: #020104;
-    --foreground: #f6f4fb;
-    --card: #06040e;
-    --primary: #bd5fff;
-    --primary-foreground: #020104;
-    --secondary: #0f091c;
-    --secondary-foreground: #f6f4fb;
-    --muted: #0c0816;
-    --muted-foreground: #a19baf;
-    --accent: #230741;
-    --accent-foreground: #f6f4fb;
-    --border: #21182f;
+    --background: #0b1224;
+    --foreground: #e9edf5;
+    --card: #111b34;
+    --primary: #7fb0ff;
+    --primary-foreground: #0b1224;
+    --muted: #121b33;
+    --muted-foreground: #9aa5bd;
+    --border: #1f2a45;
     color-scheme: dark;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                       */
+/* -------------------------------------------------------------------------- */
 
 html {
   scroll-behavior: smooth;
@@ -92,19 +84,64 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+@layer components {
+  /* Links de texto: linha fina que se completa em azul no hover. */
+  .text-link {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .text-link::before,
+  .text-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -0.15em;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+  }
+
+  .text-link::after {
+    background: var(--primary);
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 350ms cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .text-link:hover {
+    color: var(--primary);
+  }
+
+  .text-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Theme toggle                                                               */
+/* -------------------------------------------------------------------------- */
+
 .theme-toggle {
   position: relative;
   color: var(--foreground);
   cursor: pointer;
   transition:
     color 150ms ease,
-    background-color 150ms ease,
-    transform 150ms ease;
+    background-color 150ms ease;
 }
 
 .theme-toggle:hover {
   background: var(--muted);
-  transform: rotate(8deg);
 }
 
 .theme-icon {
@@ -112,143 +149,6 @@ a {
   transition:
     opacity 200ms ease,
     transform 200ms ease;
-}
-
-.hero-section {
-  background:
-    radial-gradient(circle at 69% 42%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 35%),
-    linear-gradient(115deg, transparent 28%, color-mix(in srgb, var(--accent) 50%, transparent) 68%, transparent 90%);
-}
-
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  opacity: 0.32;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: linear-gradient(to right, transparent, black 26%, black 82%, transparent);
-}
-
-.hero-ambient {
-  position: absolute;
-  z-index: -1;
-  top: -12rem;
-  left: 50%;
-  width: 55rem;
-  height: 55rem;
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--primary) 16%, transparent);
-  filter: blur(130px);
-  pointer-events: none;
-}
-
-.hero-title-accent {
-  color: var(--primary);
-  background: linear-gradient(120deg, var(--primary), #f06bff 70%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-visual::before,
-.hero-visual::after {
-  content: "";
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-
-.hero-visual::before {
-  inset: 8%;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 19%, transparent), color-mix(in srgb, #f06bff 9%, transparent));
-  border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
-}
-
-.hero-visual::after {
-  inset: 21%;
-  background: color-mix(in srgb, var(--primary) 14%, transparent);
-  filter: blur(45px);
-  animation: hero-pulse 4.5s ease-in-out infinite;
-}
-
-.hero-orb-halo {
-  position: absolute;
-  inset: 13%;
-  border-radius: 9999px;
-  background: radial-gradient(circle, color-mix(in srgb, #f06bff 36%, transparent), color-mix(in srgb, var(--primary) 12%, transparent) 50%, transparent 72%);
-  filter: blur(28px);
-  animation: hero-halo 7s ease-in-out infinite;
-}
-
-.hero-orb-surface {
-  position: absolute;
-  inset: 24%;
-  border-radius: 42% 58% 55% 45%;
-  background: color-mix(in srgb, var(--primary) 28%, transparent);
-  filter: blur(45px);
-}
-
-.hero-orb-image {
-  z-index: 2;
-  padding: 14%;
-  filter:
-    saturate(1.22)
-    contrast(1.05)
-    drop-shadow(0 26px 36px color-mix(in srgb, var(--primary) 42%, transparent))
-    drop-shadow(0 0 30px color-mix(in srgb, #f06bff 24%, transparent));
-  animation: hero-float 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translate3d(0, -1.5%, 0) rotate(-1deg);
-  }
-
-  50% {
-    transform: translate3d(0, 3.5%, 0) rotate(1deg);
-  }
-}
-
-@keyframes hero-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.94);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes hero-halo {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(0.95);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-@media (max-width: 1023px) {
-  .hero-section {
-    background:
-      radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--primary) 25%, transparent), transparent 34%),
-      linear-gradient(150deg, transparent 34%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 84%);
-  }
-
-  .hero-grid {
-    mask-image: linear-gradient(to bottom, transparent, black 18%, black 85%, transparent);
-  }
 }
 
 .theme-icon-light,
@@ -285,6 +185,419 @@ a {
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Elementos estáticos de composição                                          */
+/* -------------------------------------------------------------------------- */
+
+/* Palavra gigante de fundo (decorativa). */
+.backdrop-word {
+  position: absolute;
+  z-index: -1;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  line-height: 0.8;
+  color: color-mix(in srgb, var(--foreground) 5%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Grifo de marca-texto atrás de trechos importantes.
+   No mobile o trecho pode quebrar linha, então o grifo é um fundo estático;
+   a partir do tablet vira um traço que se desenha ao aparecer. */
+.mark {
+  position: relative;
+  z-index: 0;
+  background: linear-gradient(
+    transparent 60%,
+    color-mix(in srgb, var(--primary) 28%, transparent) 60%,
+    color-mix(in srgb, var(--primary) 28%, transparent) 92%,
+    transparent 92%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (min-width: 768px) {
+  .mark {
+    white-space: nowrap;
+    background: none;
+  }
+
+  .mark::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -0.1em;
+    bottom: 0.08em;
+    left: -0.1em;
+    height: 0.42em;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+}
+
+/* Moldura azul deslocada atrás da foto. */
+.photo-frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--primary);
+  border-radius: 0.375rem;
+  translate: 14px 14px;
+}
+
+/* Borda que ganha cor no hover, sem animar a própria borda. */
+.lift {
+  position: relative;
+}
+
+.lift::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--primary);
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--primary);
+  opacity: 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 1.5rem;
+  width: 1px;
+  translate: -0.5px 0;
+  background: linear-gradient(to bottom, var(--primary), var(--border) 70%);
+  transform-origin: top;
+}
+
+.read-progress {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Movimento (só transform, opacity e clip-path)                             */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Topo: entrada em cascata. O título começa já pintado (opacidade mínima)
+     para não atrasar o LCP. */
+  .hero-line {
+    animation: line-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  .fade-in {
+    animation: fade-up 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .hand-underline--load path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1000ms 650ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  }
+
+  .photo-reveal {
+    animation: photo-reveal 1200ms 200ms cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  .photo-reveal img {
+    animation: photo-zoom 1600ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .photo-frame {
+    animation: fade-in 900ms 1100ms ease both;
+  }
+
+  .tilt {
+    transform: perspective(900px) rotateY(calc(var(--tilt-x, 0) * 7deg))
+      rotateX(calc(var(--tilt-y, 0) * -7deg));
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .tilt .photo-frame {
+    transform: translate(
+      calc(var(--tilt-x, 0) * -16px),
+      calc(var(--tilt-y, 0) * -16px)
+    );
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .live-dot::after {
+    animation: ring 2.4s ease-out infinite;
+  }
+
+  .scroll-cue span span {
+    animation: cue 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+
+  /* Revelação ao rolar (só com JS: a classe .js vem do script inicial). */
+  .js [data-reveal] {
+    transition:
+      opacity 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .js [data-reveal="rule"] {
+    transition-duration: 1200ms;
+  }
+
+  .js [data-reveal="rule"]:not(.is-visible) {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+
+  .js [data-reveal="group"]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="side"]:not(.is-visible) {
+    transform: translateX(20px);
+  }
+
+  .js [data-reveal].backdrop-word {
+    transition-duration: 1600ms;
+  }
+
+  .js [data-reveal].backdrop-word:not(.is-visible) {
+    transform: translateY(60px);
+  }
+
+  .js [data-reveal] .mark::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms cubic-bezier(0.6, 0, 0.2, 1) 500ms;
+  }
+
+  .js [data-reveal].is-visible .mark::after {
+    transform: scaleX(1);
+  }
+
+  .js [data-reveal] .hand-underline--reveal path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .js [data-reveal].is-visible .hand-underline--reveal path {
+    animation: draw 1000ms 400ms cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  }
+
+  .js [data-reveal] .pop {
+    transition: transform 600ms cubic-bezier(0.3, 1.4, 0.5, 1) 150ms;
+  }
+
+  .js [data-reveal]:not(.is-visible) .pop {
+    transform: scale(0.7);
+  }
+
+  .js [data-reveal] .grow {
+    transform-origin: left;
+    transition: transform 600ms cubic-bezier(0.6, 0, 0.2, 1) 250ms;
+  }
+
+  .js [data-reveal]:not(.is-visible) .grow {
+    transform: scaleX(0);
+  }
+
+  /* Linha do tempo: desenha conforme a rolagem (ou ao aparecer, como reserva). */
+  .js .timeline-line {
+    transform: scaleY(0);
+    transition: transform 1800ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .js .is-visible .timeline-line {
+    transform: scaleY(1);
+  }
+
+  @supports (animation-timeline: view()) {
+    .js .timeline-line,
+    .js .is-visible .timeline-line {
+      transform: none;
+      transition: none;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+  }
+
+  /* Barra de leitura no cabeçalho (só onde houver suporte). */
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      display: block;
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* Microinterações. */
+  .lift {
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .lift::after {
+    transition: opacity 300ms ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .lift:hover::after {
+    opacity: 1;
+  }
+
+  .zoom-media {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .lift:hover .zoom-media {
+    transform: scale(1.045);
+  }
+
+  .nudge {
+    transition: transform 300ms ease;
+  }
+
+  a:hover > .nudge {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(0.45em);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes photo-reveal {
+  from {
+    clip-path: inset(100% 0 0 0 round 6px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@keyframes photo-zoom {
+  from {
+    transform: scale(1.18);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@keyframes cue {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(250%);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -293,13 +606,6 @@ a {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .hero-orb-image,
-  .hero-orb-halo,
-  .hero-visual::after {
-    animation: none;
   }
 }

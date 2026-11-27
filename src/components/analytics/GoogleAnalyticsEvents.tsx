@@ -12,7 +12,8 @@ export function GoogleAnalyticsEvents() {
 
       if (!trackedElement || !eventName) return;
 
-      const link = trackedElement instanceof HTMLAnchorElement ? trackedElement : null;
+      const link =
+        trackedElement instanceof HTMLAnchorElement ? trackedElement : null;
 
       sendGAEvent("event", eventName, {
         event_label: trackedElement.dataset.gaLabel,

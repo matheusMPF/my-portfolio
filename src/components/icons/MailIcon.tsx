@@ -10,7 +10,15 @@ export function MailIcon({ size = 24, ...props }: IconProps) {
       width={size}
       {...props}
     >
-      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="14"
+        rx="2.5"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
       <path
         d="m4 7 7 5.2c.6.4 1.4.4 2 0L20 7"
         stroke="currentColor"

@@ -1,16 +1,9 @@
 export { ArrowRightIcon } from "./ArrowRightIcon";
 export { CloseIcon } from "./CloseIcon";
-export { CodeIcon } from "./CodeIcon";
-export { DatabaseIcon } from "./DatabaseIcon";
-export { GitIcon } from "./GitIcon";
 export { GithubIcon } from "./GithubIcon";
-export { InstagramIcon } from "./InstagramIcon";
 export { LinkedinIcon } from "./LinkedinIcon";
 export { MailIcon } from "./MailIcon";
 export { MenuIcon } from "./MenuIcon";
 export { MoonIcon } from "./MoonIcon";
-export { ReactIcon } from "./ReactIcon";
 export { SunIcon } from "./SunIcon";
-export { SparklesIcon } from "./SparklesIcon";
-export { TerminalIcon } from "./TerminalIcon";
 export type { IconProps } from "./icon.types";

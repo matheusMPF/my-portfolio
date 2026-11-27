@@ -1,20 +1,20 @@
 import {
   AboutSection,
+  CaseStudySection,
   ContactSection,
   ExperienceSection,
   HeroSection,
   ProjectsSection,
-  SkillsSection,
 } from "@/components/sections";
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <main className="flex-1" id="conteudo">
       <HeroSection />
+      <CaseStudySection />
       <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
       <ExperienceSection />
+      <ProjectsSection />
       <ContactSection />
     </main>
   );

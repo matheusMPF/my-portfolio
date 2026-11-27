@@ -1,79 +1,75 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
-import { ArrowRightIcon } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
+import { Badge } from "@/components/ui/Badge";
 import { experiences } from "@/constants/experiences";
-
-const linkedinUrl =
-  "https://www.linkedin.com/in/matheus-magalh%C3%A3es-311560277/";
 
 export function ExperienceSection() {
   return (
     <Section
-      aria-labelledby="experience-title"
-      className="border-b border-border py-20 sm:py-24 lg:py-28"
+      description="Do suporte técnico à engenharia de software em um time de produto."
       id="experiencia"
+      label="Experiência"
     >
-      <div className="grid gap-12 lg:grid-cols-[minmax(240px,0.65fr)_minmax(0,1.35fr)] lg:gap-20">
-        <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
-          <div className="flex items-center gap-3 font-mono text-xs font-medium tracking-[0.14em] text-primary uppercase">
-            <span>04</span>
-            <span aria-hidden="true">/</span>
-            <span>Experiência</span>
-          </div>
-          <h2
-            className="max-w-sm text-3xl leading-tight font-bold tracking-[-0.035em] text-foreground sm:text-4xl"
-            id="experience-title"
-          >
-            Uma trajetória construída com cuidado.
-          </h2>
-        </div>
+      <div className="relative" data-reveal="group">
+        <span aria-hidden="true" className="timeline-line" />
+        <ol className="relative flex flex-col gap-5">
+          {experiences.map((experience, index) => (
+            <li
+              className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 sm:gap-5"
+              data-reveal="side"
+              key={experience.company}
+              style={{ "--i": index } as CSSProperties}
+            >
+              <span className="pop relative size-12 overflow-hidden rounded-xl border border-border bg-white ring-4 ring-background">
+                <Image
+                  alt={experience.logoAlt}
+                  className="object-contain p-1"
+                  fill
+                  sizes="48px"
+                  src={experience.logo}
+                />
+              </span>
 
-        <ol className="flex flex-col">
-          {experiences.map((experience) => (
-            <li className="border-b border-border last:border-b-0" key={experience.number}>
-              <a
-                aria-label={`Ver experiência na ${experience.company} no LinkedIn`}
-                className="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] gap-4 px-3 py-8 transition-[background-color,padding] duration-300 ease-out hover:bg-card/70 focus-visible:bg-card/70 focus-visible:outline-2 focus-visible:outline-primary sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:px-5 sm:py-9 lg:hover:px-7"
-                data-ga-event="experience_click"
-                data-ga-label={experience.company}
-                href={linkedinUrl}
-                rel="noreferrer"
-                target="_blank"
+              <article
+                className={`lift rounded-xl border bg-card p-5 sm:p-6 ${
+                  experience.current ? "border-primary/40" : "border-border"
+                }`}
               >
-                <span className="relative size-14 overflow-hidden rounded-xl border border-border bg-white shadow-sm sm:size-18">
-                  <Image
-                    alt={experience.logoAlt}
-                    className="object-contain p-1.5"
-                    fill
-                    sizes="72px"
-                    src={experience.logo}
-                  />
-                </span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="text-sm text-muted-foreground tabular-nums">
+                    {experience.period}
+                  </span>
+                  {experience.current ? (
+                    <Badge variant="accent">Atual</Badge>
+                  ) : null}
+                </div>
 
-                <span className="flex flex-col gap-2.5">
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {experience.period ?? "—"}
-                  </span>
-                  <strong className="text-xl leading-tight font-bold tracking-[-0.025em] text-foreground">
-                    {experience.role}
-                  </strong>
-                  <span className="text-sm font-medium text-primary">
-                    {experience.company}
-                  </span>
-                  <span className="text-base leading-7 text-muted-foreground">
-                    {experience.description}
-                  </span>
-                </span>
+                <h3 className="mt-3 font-serif text-xl leading-tight sm:text-2xl">
+                  {experience.role}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-primary">
+                  {experience.company}
+                </p>
+                <p className="mt-3 leading-7 text-muted-foreground">
+                  {experience.description}
+                </p>
 
-                <span className="flex items-center gap-2 self-start font-mono text-xs text-muted-foreground transition-colors group-hover:text-primary sm:py-1">
-                  {experience.number}
-                  <ArrowRightIcon
-                    className="-rotate-45 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                    size={15}
-                  />
-                </span>
-              </a>
+                {experience.highlights ? (
+                  <ul className="mt-4 space-y-1.5 border-t border-border pt-4 leading-7">
+                    {experience.highlights.map((highlight) => (
+                      <li className="flex gap-3" key={highlight}>
+                        <span
+                          aria-hidden="true"
+                          className="mt-[0.85em] h-px w-3 shrink-0 bg-primary"
+                        />
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
             </li>
           ))}
         </ol>

@@ -15,7 +15,7 @@ Portfólio profissional desenvolvido para apresentar minha trajetória, experiê
 
 - Navegação responsiva com menu mobile
 - Temas claro e escuro com preferência persistida
-- Hero com animações CSS e imagem otimizada
+- Layout editorial com tipografia serifada (Fraunces) e animações mínimas em CSS
 - Seções de apresentação, stacks, projetos e experiências
 - Links diretos para projetos e redes profissionais
 - Componentes reutilizáveis e design system próprio
@@ -41,13 +41,13 @@ A aplicação estará disponível em [http://localhost:3000](http://localhost:30
 
 ## Scripts
 
-| Comando | Descrição |
-| --- | --- |
-| `pnpm dev` | Inicia o servidor de desenvolvimento |
-| `pnpm build` | Gera o build otimizado de produção |
-| `pnpm start` | Executa o build de produção |
-| `pnpm lint` | Analisa o código com ESLint |
-| `pnpm format` | Formata os arquivos com Prettier |
+| Comando             | Descrição                                  |
+| ------------------- | ------------------------------------------ |
+| `pnpm dev`          | Inicia o servidor de desenvolvimento       |
+| `pnpm build`        | Gera o build otimizado de produção         |
+| `pnpm start`        | Executa o build de produção                |
+| `pnpm lint`         | Analisa o código com ESLint                |
+| `pnpm format`       | Formata os arquivos com Prettier           |
 | `pnpm format:check` | Verifica a formatação sem alterar arquivos |
 
 ## Estrutura
@@ -87,4 +87,4 @@ O projeto está preparado para deploy na Vercel. Após importar o repositório, 
 
 - Email: [matheus.magalhaespf@outlook.com](mailto:matheus.magalhaespf@outlook.com)
 - GitHub: [matheusMPF](https://github.com/matheusMPF)
-- LinkedIn: [Matheus Magalhães](https://www.linkedin.com/in/matheus-magalh%C3%A3es-311560277/)
+- LinkedIn: [matheusmpf](https://www.linkedin.com/in/matheusmpf/)
